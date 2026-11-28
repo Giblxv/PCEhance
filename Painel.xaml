@@ -1,0 +1,216 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PCEhance • Diagnóstico do computador" Width="960" Height="720"
+        MinWidth="520" MinHeight="420" WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource PCPage}" FontFamily="Segoe UI" FontSize="14"
+        UseLayoutRounding="True" Foreground="{DynamicResource PCText}" Language="pt-BR" Tag="{DynamicResource {x:Static SystemParameters.HighContrastKey}}">
+  <Window.Resources>
+    <ResourceDictionary>
+    <ResourceDictionary x:Key="StandardPalette">
+      <SolidColorBrush x:Key="PCPage" Color="#130B25"/>
+      <SolidColorBrush x:Key="PCText" Color="#F5EFFF"/>
+      <SolidColorBrush x:Key="PCButton" Color="#37205D"/>
+      <SolidColorBrush x:Key="PCButtonText" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="PCButtonLine" Color="#B986FF"/>
+      <SolidColorBrush x:Key="PCBanner" Color="#24123F"/>
+      <SolidColorBrush x:Key="PCBannerText" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="PCBannerHint" Color="#D0FF47"/>
+      <SolidColorBrush x:Key="PCStatus" Color="#26153D"/>
+      <SolidColorBrush x:Key="PCHint" Color="#DED0F7"/>
+      <SolidColorBrush x:Key="PCAccent" Color="#26E6F5"/>
+      <SolidColorBrush x:Key="PCSurface" Color="#211435"/>
+      <SolidColorBrush x:Key="PCOutline" Color="#7552A5"/>
+      <SolidColorBrush x:Key="PCWarning" Color="#3B2342"/>
+      <SolidColorBrush x:Key="PCWarningLine" Color="#FFB54A"/>
+      <SolidColorBrush x:Key="PCReading" Color="#32204F"/>
+      <SolidColorBrush x:Key="PCCard" Color="#2D1B48"/>
+      <SolidColorBrush x:Key="PCCardLine" Color="#9868D0"/>
+      <SolidColorBrush x:Key="PCReadingText" Color="#E7DAFF"/>
+      <SolidColorBrush x:Key="PCWarningText" Color="#FFD899"/>
+      <SolidColorBrush x:Key="PCRepairWarning" Color="#3B2342"/>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="ContrastPalette">
+      <SolidColorBrush x:Key="PCPage" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+      <SolidColorBrush x:Key="PCText" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+      <SolidColorBrush x:Key="PCButton" Color="{DynamicResource {x:Static SystemColors.ControlColorKey}}"/>
+      <SolidColorBrush x:Key="PCButtonText" Color="{DynamicResource {x:Static SystemColors.ControlTextColorKey}}"/>
+      <SolidColorBrush x:Key="PCButtonLine" Color="{DynamicResource {x:Static SystemColors.ControlTextColorKey}}"/>
+      <SolidColorBrush x:Key="PCBanner" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}"/>
+      <SolidColorBrush x:Key="PCBannerText" Color="{DynamicResource {x:Static SystemColors.HighlightTextColorKey}}"/>
+      <SolidColorBrush x:Key="PCBannerHint" Color="{DynamicResource {x:Static SystemColors.HighlightTextColorKey}}"/>
+      <SolidColorBrush x:Key="PCStatus" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+      <SolidColorBrush x:Key="PCHint" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+      <SolidColorBrush x:Key="PCAccent" Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}"/>
+      <SolidColorBrush x:Key="PCSurface" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+      <SolidColorBrush x:Key="PCOutline" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+      <SolidColorBrush x:Key="PCWarning" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+      <SolidColorBrush x:Key="PCWarningLine" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+      <SolidColorBrush x:Key="PCReading" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+      <SolidColorBrush x:Key="PCCard" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+      <SolidColorBrush x:Key="PCCardLine" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+      <SolidColorBrush x:Key="PCReadingText" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+      <SolidColorBrush x:Key="PCWarningText" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
+      <SolidColorBrush x:Key="PCRepairWarning" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
+    </ResourceDictionary>
+    <Style TargetType="TextBlock">
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="BaseButtonStyle" TargetType="Button">
+      <Setter Property="Padding" Value="14,7"/>
+      <Setter Property="MinHeight" Value="36"/>
+      <Setter Property="Background" Value="{DynamicResource PCButton}"/>
+      <Setter Property="Foreground" Value="{DynamicResource PCButtonText}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource PCButtonLine}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="ButtonShell" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="2" CornerRadius="9" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonShell" Property="BorderBrush" Value="{DynamicResource PCAccent}"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="ButtonShell" Property="BorderBrush" Value="{DynamicResource PCAccent}"/><Setter TargetName="ButtonShell" Property="BorderThickness" Value="3"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="ButtonShell" Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+      <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+      <Setter Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="1" ScaleY="1"/></Setter.Value></Setter>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Trigger.EnterActions><BeginStoryboard><Storyboard>
+            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.035" Duration="0:0:0.14"/>
+            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.035" Duration="0:0:0.14"/>
+          </Storyboard></BeginStoryboard></Trigger.EnterActions>
+          <Trigger.ExitActions><BeginStoryboard><Storyboard>
+            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.14"/>
+            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.14"/>
+          </Storyboard></BeginStoryboard></Trigger.ExitActions>
+        </Trigger>
+        <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value="0.8"/></Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style TargetType="TextBox"><Setter Property="Background" Value="{DynamicResource PCButton}"/><Setter Property="Foreground" Value="{DynamicResource PCText}"/><Setter Property="BorderBrush" Value="{DynamicResource PCOutline}"/><Setter Property="CaretBrush" Value="{DynamicResource PCText}"/></Style>
+    <Style TargetType="TabItem">
+      <Setter Property="Padding" Value="16,9"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{DynamicResource PCText}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabItem"><Border x:Name="TabShell" Background="{DynamicResource PCButton}" BorderBrush="{DynamicResource PCOutline}" BorderThickness="1" CornerRadius="6,6,0,0" Padding="{TemplateBinding Padding}"><ContentPresenter ContentSource="Header" RecognizesAccessKey="True" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="TabShell" Property="BorderBrush" Value="{DynamicResource PCAccent}"/><Setter TargetName="TabShell" Property="Background" Value="{DynamicResource PCReading}"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="TabShell" Property="BorderThickness" Value="2"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="Label"><Setter Property="Foreground" Value="{DynamicResource PCText}"/></Style>
+    <Style TargetType="ComboBox"><Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/></Style>
+    <Style TargetType="DataGrid"><Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/></Style>
+    </ResourceDictionary>
+  </Window.Resources>
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="{DynamicResource PCBanner}" Padding="24,14">
+      <DockPanel>
+        <Viewbox Width="44" Height="44" Margin="0,0,12,0" AutomationProperties.Name="Símbolo PCEhance">
+          <Canvas Width="48" Height="48"><Ellipse Width="44" Height="44" Canvas.Left="2" Canvas.Top="2" Stroke="{DynamicResource PCAccent}" StrokeThickness="2"/><Rectangle Width="26" Height="26" Canvas.Left="11" Canvas.Top="11" RadiusX="7" RadiusY="7" Fill="{DynamicResource PCButton}" Stroke="{DynamicResource PCBannerHint}" StrokeThickness="3"/><Path Data="M 26,13 L 18,25 L 24,25 L 22,35 L 31,22 L 25,22 Z" Fill="{DynamicResource PCBannerHint}"/></Canvas>
+        </Viewbox>
+        <TextBlock Text="PCEhance" FontWeight="Bold" FontSize="22" Foreground="{DynamicResource PCBannerText}"/>
+        <TextBlock Text="PSYCHEDELIC EDITION · 1.1.0 preview" Foreground="{DynamicResource PCBannerHint}" Margin="16,0,0,0" VerticalAlignment="Center"/>
+      </DockPanel>
+    </Border>
+    <StatusBar DockPanel.Dock="Bottom" Padding="12,4" Background="{DynamicResource PCStatus}">
+      <StatusBarItem HorizontalContentAlignment="Stretch">
+        <TextBlock x:Name="Status" Text="Preparando diagnóstico…"/>
+      </StatusBarItem>
+    </StatusBar>
+    <Grid Margin="20,16">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+      <DockPanel Margin="0,0,0,12">
+        <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Center" MaxWidth="340">
+          <Button x:Name="ExportReport" Content="_Salvar diagnóstico" IsEnabled="False" Margin="0,0,6,4" ToolTip="Exportar relatório JSON no computador; revise antes de compartilhar"/>
+          <Button x:Name="Refresh" Content="_Verificar novamente" Margin="0,0,0,4"/>
+        </WrapPanel>
+        <StackPanel Margin="0,0,12,0">
+          <TextBlock Text="Meu computador" FontSize="28" FontWeight="SemiBold"/>
+          <TextBlock x:Name="LastScan" Text="Verificando o Windows e os componentes deste PC." Foreground="{DynamicResource PCHint}"/>
+        </StackPanel>
+      </DockPanel>
+      <ProgressBar Grid.Row="1" x:Name="Progress" Height="4" IsIndeterminate="True" Margin="0,0,0,10" Foreground="{DynamicResource PCAccent}" AutomationProperties.Name="Operação em andamento"/>
+      <TabControl Grid.Row="2" x:Name="Tabs" Foreground="{DynamicResource PCText}" Background="{DynamicResource PCSurface}" BorderBrush="{DynamicResource PCOutline}">
+        <TabItem Header="_Recomendações">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="18,15">
+              <WrapPanel x:Name="Readings" Margin="0,0,0,10"/>
+              <TextBlock x:Name="Summary" FontSize="20" FontWeight="SemiBold" Text="Analisando o computador…"/>
+              <TextBlock x:Name="SummaryHint" Margin="0,5,0,14" Foreground="{DynamicResource PCHint}" Text="Você decide quais mudanças aplicar."/>
+              <Border x:Name="Notice" Visibility="Collapsed" Background="{DynamicResource PCWarning}" BorderBrush="{DynamicResource PCWarningLine}" BorderThickness="1" CornerRadius="5" Padding="14" Margin="0,4,0,8">
+                <StackPanel>
+                  <TextBlock x:Name="NoticeTitle" FontWeight="SemiBold" FontSize="16"/>
+                  <TextBlock x:Name="NoticeHint" Margin="0,4,0,6"/>
+                  <Expander x:Name="NoticeDetails" Header="Detalhes da verificação" Margin="0,2,0,8">
+                    <StackPanel x:Name="WarningsPanel" Margin="8,6,0,0"/>
+                  </Expander>
+                  <Button x:Name="Retry" Content="Repetir _esta verificação" HorizontalAlignment="Left"/>
+                </StackPanel>
+              </Border>
+              <StackPanel x:Name="ActionsPanel"/>
+            </StackPanel>
+          </ScrollViewer>
+        </TabItem>
+        <TabItem Header="_Componentes">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="18,15">
+              <Expander x:Name="PerformanceSection" Header="O que está usando CPU e memória?" Margin="0,0,0,16">
+                <StackPanel Margin="8,8,0,0">
+                  <TextBlock Text="Inicie a medição enquanto a lentidão estiver acontecendo. O agente observa os processos durante alguns segundos."/>
+                  <Button x:Name="Measure" Content="_Medir uso por processo" HorizontalAlignment="Left" Margin="0,8,0,4"/>
+                  <TextBlock x:Name="SampleStatus" Foreground="{DynamicResource PCHint}"/>
+                  <WrapPanel>
+                    <StackPanel x:Name="SampleCpu" MinWidth="200" Margin="0,6,20,0"/>
+                    <StackPanel x:Name="SampleMemory" MinWidth="200" Margin="0,6,0,0"/>
+                  </WrapPanel>
+                </StackPanel>
+              </Expander>
+              <Label Content="_Buscar nos componentes" Target="{Binding ElementName=FactFilter}" Padding="0,0,0,4"/>
+              <TextBox x:Name="FactFilter" Padding="8,5" Margin="0,0,0,12" MaxLength="160" ToolTip="Busque por memória, unidade, versão ou nome do componente"/>
+              <StackPanel x:Name="FactsPanel"/>
+            </StackPanel>
+          </ScrollViewer>
+        </TabItem>
+        <TabItem Header="R_ede" x:Name="NetworkTab">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="18,15">
+              <TextBlock Text="Adaptadores de internet" FontSize="20" FontWeight="SemiBold"/>
+              <TextBlock Text="A velocidade do link é a conexão entre o PC e o equipamento de rede. A velocidade disponível na internet também depende do roteador e da operadora." Margin="0,4,0,12"/>
+              <StackPanel x:Name="NetworkFacts"/>
+              <Button x:Name="NetworkMeasure" Content="_Medir tráfego local" HorizontalAlignment="Left" Margin="0,10,0,4"/>
+              <TextBlock Text="Repita a mesma transferência entre medições para comparar as duas leituras mais recentes. As taxas mostram o tráfego observado durante a amostra."/>
+              <TextBlock x:Name="TrafficStatus" Margin="0,5,0,4"/>
+              <DataGrid x:Name="NetworkMeasurements" AutoGenerateColumns="False" IsReadOnly="True" Visibility="Collapsed"
+                        CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" MaxHeight="250"
+                        AutomationProperties.Name="Leituras de tráfego local por adaptador">
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="Hora" Binding="{Binding Time}"/>
+                  <DataGridTextColumn Header="Adaptador" Binding="{Binding Name}"/>
+                  <DataGridTextColumn Header="Recepção (Mbit/s)" Binding="{Binding Receive}"/>
+                  <DataGridTextColumn Header="Envio (Mbit/s)" Binding="{Binding Send}"/>
+                  <DataGridTextColumn Header="Erros" Binding="{Binding Errors}"/>
+                  <DataGridTextColumn Header="Descartes" Binding="{Binding Discards}"/>
+                </DataGrid.Columns>
+              </DataGrid>
+              <TextBlock x:Name="NetworkHint" Text="Aguardando o diagnóstico…" Margin="0,8,0,6"/>
+              <StackPanel x:Name="NetworkActions"/>
+              <Expander x:Name="NetworkHistory" Header="Ajustes de rede desta sessão" Margin="0,12,0,0" Visibility="Collapsed">
+                <StackPanel x:Name="NetworkUndo" Margin="8,6,0,0"/>
+              </Expander>
+            </StackPanel>
+          </ScrollViewer>
+        </TabItem>
+        <TabItem Header="_Erro de DLL">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="18,15">
+              <TextBlock Text="Um aplicativo não abre?" FontSize="20" FontWeight="SemiBold"/>
+              <TextBlock Margin="0,6,0,14" Text="Se a mensagem menciona uma DLL abaixo, informe o nome e a arquitetura do aplicativo. Vamos verificar se o pacote Visual C++ correspondente está instalado."/>
+              <Label Content="_Arquivo indicado na mensagem" Target="{Binding ElementName=Dll}" Padding="0,4"/>
+              <ComboBox x:Name="Dll" HorizontalAlignment="Left" MinWidth="220" Padding="6"/>
+              <Label Content="Ar_quitetura do aplicativo" Target="{Binding ElementName=Arch}" Padding="0,12,0,4"/>
+              <WrapPanel>
+                <ComboBox x:Name="Arch" MinWidth="180" Padding="6" Margin="0,0,8,4"/>
+                <Button x:Name="ChooseExe" Content="Identificar pelo .e_xe…" Margin="0,0,0,4" ToolTip="Lê o cabeçalho do programa sem executá-lo"/>
+              </WrapPanel>
+              <TextBlock x:Name="ArchHint" Margin="0,6,0,14" Foreground="{DynamicResource PCHint}"/>
+              <Button x:Name="CheckDll" Content="Verificar _pacote" HorizontalAlignment="Left" IsEnabled="False"/>
+            </StackPanel>
+          </ScrollViewer>
+        </TabItem>
+      </TabControl>
+    </Grid>
+  </DockPanel>
+</Window>
