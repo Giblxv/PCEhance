@@ -1,0 +1,35 @@
+name: Windows preview tests and installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [psychedelic-preview]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse all PowerShell sources and run non-interactive tests
+        shell: powershell
+        run: |
+          Get-ChildItem -Recurse -Include *.ps1,*.psm1 | ForEach-Object {
+            $tokens = $null; $errors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$tokens,[ref]$errors)
+            if ($errors.Count) { throw ($errors | Out-String) }
+          }
+          & .\tests\Executar.ps1
+          if ($LASTEXITCODE -ne 0) { throw "Test suite failed: $LASTEXITCODE" }
+      - name: Build preview installer
+        shell: powershell
+        run: |
+          choco install innosetup --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'Inno Setup installation failed' }
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          & $iscc .\installer\PCEhance.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Installer build failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PCEhance-Setup-1.1.0-preview
+          path: dist/*.exe
+          if-no-files-found: error

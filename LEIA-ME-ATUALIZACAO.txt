@@ -1,0 +1,4 @@
+﻿PCEhance 1.1.0-preview — Psychedelic Edition
+Extraia todo o ZIP e abra Abrir PCEhance.vbs. O CMD antigo fica como alternativa.
+Não substitui automaticamente o MSI anterior. Teste primeiro no Windows.
+Veja README.md para detalhes e limitações.

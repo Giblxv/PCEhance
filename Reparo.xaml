@@ -1,0 +1,64 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Language="pt-BR" Foreground="{DynamicResource PCText}">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="18,15">
+      <TextBlock Text="Integridade do Windows" FontSize="20" FontWeight="SemiBold"/>
+      <TextBlock Text="O DISM é a ferramenta do Windows para verificar e reparar os componentes usados pela instalação atual." Margin="0,4,0,10"/>
+      <Border x:Name="RepairNotice" Background="{DynamicResource PCReading}" Padding="12,8" CornerRadius="4" Margin="0,0,0,14">
+        <StackPanel>
+          <TextBlock x:Name="RepairFeedback" Text="Escolha uma verificação ou uma fonte de reparo."
+                     TextWrapping="Wrap"/>
+          <ProgressBar x:Name="RepairProgress" Height="5" IsIndeterminate="True" Visibility="Collapsed"
+                       AutomationProperties.Name="Progresso da operação de manutenção" Margin="0,6,0,0"/>
+          <Button x:Name="RepairCancelDownload" Content="_Cancelar download" HorizontalAlignment="Left"
+                  Visibility="Collapsed" Margin="0,8,0,0"/>
+        </StackPanel>
+      </Border>
+      <TextBlock Text="Verificar a integridade" FontSize="17" FontWeight="SemiBold"/>
+      <TextBlock Text="A verificação rápida consulta falhas já registradas. A completa procura corrupção e pode levar vários minutos." Margin="0,4,0,6"/>
+      <WrapPanel>
+        <Button x:Name="RepairCheck" Content="Verificação _rápida" Margin="0,0,8,6"/>
+        <Button x:Name="RepairScan" Content="Verificação c_ompleta" Margin="0,0,0,6"/>
+      </WrapPanel>
+      <Separator Margin="0,6,0,12"/>
+      <TextBlock Text="Reparar componentes" FontSize="17" FontWeight="SemiBold"/>
+      <TextBlock Text="Escolha de onde o Windows deve obter os arquivos de reposição." Margin="0,4,0,8"/>
+      <RadioButton x:Name="RepairWindowsUpdate" GroupName="RepairSource" IsChecked="True"
+                   Content="_Fonte de reparo do Windows (Windows Update)" Margin="0,0,0,7"/>
+      <RadioButton x:Name="RepairOnlineImage" GroupName="RepairSource"
+                   Content="_Imagem online (WIM ou ESD)" Margin="0,0,0,8"/>
+      <TextBlock x:Name="RepairUpdateHint" Text="O Windows segue a política de manutenção deste computador. O acesso ao Windows Update pode depender da rede da organização." Foreground="{DynamicResource PCHint}" Margin="0,0,0,6"/>
+      <Border x:Name="RepairImageForm" Background="{DynamicResource PCCard}" Padding="12" CornerRadius="4" Margin="0,2,0,8" Visibility="Collapsed">
+        <StackPanel>
+          <StackPanel x:Name="RepairAcquire">
+            <TextBlock Text="Use um link direto de uma fonte confiável e o SHA-256 publicado para esse arquivo. A cópia local pode ocupar vários gigabytes."/>
+            <Button x:Name="RepairRequirements" Content="Ver re_quisitos deste PC" HorizontalAlignment="Left" Margin="0,8,0,3"/>
+            <TextBlock x:Name="RepairNeeds" Visibility="Collapsed" Foreground="{DynamicResource PCReadingText}" Margin="0,4,0,3"/>
+            <Label Content="Endereço _HTTPS da imagem" Target="{Binding ElementName=RepairUri}" Padding="0,7,0,3"/>
+            <TextBox x:Name="RepairUri" Padding="6" MaxLength="8192"/>
+            <Label Content="Resu_mo SHA-256 esperado" Target="{Binding ElementName=RepairHash}" Padding="0,7,0,3"/>
+            <TextBox x:Name="RepairHash" Padding="6" MaxLength="256" FontFamily="Consolas"/>
+            <TextBlock x:Name="RepairInputHint" Foreground="{DynamicResource PCWarningText}" Margin="0,4,0,2" Visibility="Collapsed"/>
+            <Label Content="Forma_to do arquivo" Target="{Binding ElementName=RepairFormat}" Padding="0,7,0,3"/>
+            <ComboBox x:Name="RepairFormat" HorizontalAlignment="Left" Width="120" Padding="4" SelectedIndex="0">
+              <ComboBoxItem Content="WIM"/>
+              <ComboBoxItem Content="ESD"/>
+            </ComboBox>
+            <Button x:Name="RepairDownload" Content="Baixar e e_xaminar" HorizontalAlignment="Left" Margin="0,9,0,4" IsEnabled="False"/>
+          </StackPanel>
+          <Expander x:Name="RepairSourceDetails" Header="Dados da cópia verificada" Visibility="Collapsed">
+            <TextBlock x:Name="RepairSourceInfo" Margin="0,6,0,4"/>
+          </Expander>
+          <Button x:Name="RepairDiscard" Content="_Descartar cópia local" HorizontalAlignment="Left" Margin="0,6,0,4" Visibility="Collapsed"/>
+          <StackPanel x:Name="RepairEditions" Margin="0,6,0,0" Visibility="Collapsed">
+            <Label Content="Edi_ção dentro da imagem" Target="{Binding ElementName=RepairIndex}" Padding="0,2,0,3"/>
+            <ComboBox x:Name="RepairIndex" DisplayMemberPath="Title" Padding="4" IsEnabled="False"/>
+            <TextBlock x:Name="RepairIndexHint" Foreground="{DynamicResource PCHint}" Margin="0,6,0,0"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <Button x:Name="RepairRun" Content="Revisar _reparo…" HorizontalAlignment="Left" Margin="0,6,0,8"/>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
